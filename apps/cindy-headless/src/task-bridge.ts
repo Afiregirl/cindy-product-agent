@@ -72,7 +72,7 @@ export function createTaskBridgeServer(options: TaskBridgeOptions): Server {
   const tasks = new Map<string, StoredTask>();
   const queue: string[] = [];
   let active = false;
-  const execute = options.execute ?? runTask;
+  const execute = options.execute ?? runTask;\n  const loadProfile = options.loadProfile ?? readProfile;
 
   const pump = (): void => {
     if (active) return;
@@ -88,7 +88,7 @@ export function createTaskBridgeServer(options: TaskBridgeOptions): Server {
     task.startedAt = new Date().toISOString();
     void (async () => {
       try {
-        const resolved = await readProfile(options.profilePath);
+        const resolved = await loadProfile(options.profilePath);
         const taskOutputDir = path.join(options.outputDir, id);
         await mkdir(taskOutputDir, { recursive: true });
         task.result = await execute(resolved, task.input, options.workingDir, taskOutputDir, options.timeoutMs);
