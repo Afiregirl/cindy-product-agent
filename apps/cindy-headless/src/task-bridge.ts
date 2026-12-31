@@ -64,7 +64,7 @@ async function readJsonBody(request: IncomingMessage): Promise<unknown> {
 }
 
 function publicTask(task: StoredTask): BridgeTask {
-  const { result: _result, ...summary } = task;
+  const { result: _result, input: _input, ...summary } = task;
   return summary;
 }
 
@@ -91,7 +91,7 @@ export function createTaskBridgeServer(options: TaskBridgeOptions): Server {
         const resolved = await readProfile(options.profilePath);
         const taskOutputDir = path.join(options.outputDir, id);
         await mkdir(taskOutputDir, { recursive: true });
-        task.result = await execute(resolved, task.error ?? '', options.workingDir, taskOutputDir, options.timeoutMs);
+        task.result = await execute(resolved, task.input, options.workingDir, taskOutputDir, options.timeoutMs);
         task.status = 'completed';
       } catch (error) {
         task.status = 'failed';
