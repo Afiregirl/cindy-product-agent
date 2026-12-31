@@ -8,7 +8,7 @@ import { createEvaluationReport, expandPairedPlan, expandPlan, expandScheduledPl
 import { capabilityCatalog, compatibilityReport, CINDY_HEADLESS_VERSION, CINDY_UPSTREAM_COMMIT, discoverCapabilityCatalog } from './compatibility.js';
 import { generateProfileFromManifest } from './profile-generation.js';
 import { applyGatewayConfig, loadGatewayConfig } from './gateway-config.js';
-import { resolveHeadlessTimeout } from './defaults.js';
+import { resolveHeadlessTimeout } from './defaults.js';\nimport { startTaskBridge } from './task-bridge.js';
 
 const args = process.argv.slice(2);
 const command = args[0] ?? 'help';
@@ -139,7 +139,7 @@ async function main(): Promise<void> {
     console.log(JSON.stringify(validateOracleGate(manifest.dataset.taskIds, results), null, 2));
     return;
   }
-  console.error('cindy-headless commands: version, doctor, verify-agent, compatibility-report, profile validate, capabilities (--manifest <bundle-manifest.json> | --profile <file> [--bundle-dir <dir>]), run [--turns-file] [--timeout-owner headless|external] [--timeout-ms N], plan [--paired|--scheduled], paired-summary, report, freeze-hard-30, oracle-gate');
+  console.error('cindy-headless commands: version, serve, doctor, verify-agent, compatibility-report, profile validate, capabilities (--manifest <bundle-manifest.json> | --profile <file> [--bundle-dir <dir>]), run [--turns-file] [--timeout-owner headless|external] [--timeout-ms N], plan [--paired|--scheduled], paired-summary, report, freeze-hard-30, oracle-gate');
   process.exitCode = 2;
 }
 
