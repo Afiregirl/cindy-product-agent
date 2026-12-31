@@ -9,7 +9,7 @@ afterEach(async () => {
 
 describe('Cindy Task Bridge HTTP contract', () => {
   it('requires a bearer token and accepts a task asynchronously', async () => {
-    const execute = vi.fn(async (_profile, task: string) => ({ status: 'valid-completed', echoedTask: task }));
+    const execute = vi.fn(async (_profile: unknown, task: string) => ({ status: 'valid-completed', echoedTask: task }));
     const server = createTaskBridgeServer({
       host: '127.0.0.1', port: 0, token: 'test-token-which-is-long-enough',
       profilePath: '/unused/profile.json', workingDir: '/tmp', outputDir: '/tmp/cindy-bridge-test',
