@@ -35,7 +35,7 @@ function effortFlag(): HeadlessProfile['model']['effort'] | undefined {
 }
 
 async function main(): Promise<void> {
-  if (command === 'doctor' || command === 'verify-agent' || command === 'run') {
+  if (command === 'doctor' || command === 'verify-agent' || command === 'run' || command === 'serve') {
     applyGatewayConfig(await loadGatewayConfig());
   }
   if (command === 'version') { console.log(JSON.stringify({ name: 'cindy-headless', version: CINDY_HEADLESS_VERSION, cindyUpstreamCommit: CINDY_UPSTREAM_COMMIT, phase: 5, backends: ['claude-code', 'codex', 'pi'] })); return; }
