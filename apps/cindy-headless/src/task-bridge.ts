@@ -124,7 +124,7 @@ export function createTaskBridgeServer(options: TaskBridgeOptions): Server {
         sendJson(response, 400, { error: `task must be a non-empty string of at most ${MAX_TASK_CHARS} characters` });
         return;
       }
-      const id = randomUUID();
+      if (tasks.size >= 1_000) {\n        sendJson(response, 429, { error: 'task_capacity_reached' });\n        return;\n      }\n      const id = randomUUID();
       const task: StoredTask = {
         id,
         status: 'queued',
